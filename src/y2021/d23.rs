@@ -130,7 +130,7 @@ impl<const N: usize> State<N> {
         }
     }
 
-    pub fn next(&self) -> impl IntoIterator<Item = (State<N>, Cost)> {
+    pub fn next(&self) -> impl IntoIterator<Item = (State<N>, Cost)> + use<N> {
         let mut v = vec![];
 
         // Move from Room to Hallway
