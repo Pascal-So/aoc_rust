@@ -1,6 +1,7 @@
 pub mod d01;
 pub mod d02;
 pub mod d03;
+pub mod d04;
 
 #[cfg(test)]
 mod tests {
@@ -27,4 +28,8 @@ mod tests {
     test_task! { y2026, d03, example_15, (_, 6) }
     test_task! { y2026, d03, example_16, (_, 196) }
     test_task! { y2026, d03, full, (364, 1594) }
+
+    test_task! { y2026, d04, example_1, (16, _) }
+    test_task! { y2026, d04, example_2, (_, 16) }
+    test_task! { y2026, d04, full, (8048, 1846) }
 }
