@@ -5,6 +5,25 @@ Spoilers ahead on how (not) to do it.
 I don't claim that these solutions are the most elegant ones, or that
 they work for all possible inputs, but they do work for mine.
 
+## [2026](https://adventofcode.com/2026)
+
+- [**Day 03**](https://adventofcode.com/2026/day/3)
+
+  Just look at neighbouring corners of the square. Trying to do it via opposite
+  corners seems fiddly.
+
+  Either way, I do have to admit that I didn't see this twist coming (pun intended).
+
+- [**Day 04**](https://adventofcode.com/2026/day/4)
+
+  Well teeeechnically we do have an output-dependent runtime here but I guess
+  realistically you'd just call it n^2 :D
+
+- [**Day 06**](https://adventofcode.com/2026/day/6)
+
+  Sigh, I guess I should really move some stuff into an integer coords module,
+  I keep re-implementing coordinate addition/rotation/etc. every year..
+
 ## [2025](https://adventofcode.com/2025)
 
 - [**Day 08**](https://adventofcode.com/2025/day/8)
