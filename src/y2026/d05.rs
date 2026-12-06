@@ -2,31 +2,6 @@ use std::collections::HashSet;
 
 use anyhow::Result;
 
-pub fn solve_line(line: &str) -> i32 {
-    let len = line.len();
-
-    'periods: for p in 1..len {
-        let mut wrapped = vec![None; p];
-        for (idx, c) in line.chars().enumerate() {
-            if c == '?' {
-                continue;
-            }
-
-            let prev = &mut wrapped[idx % p];
-
-            match prev {
-                Some(pc) if *pc == c => continue,
-                Some(_) => continue 'periods,
-                None => *prev = Some(c),
-            }
-        }
-
-        return p as i32;
-    }
-
-    len as i32
-}
-
 #[derive(Copy, Clone)]
 enum Button {
     Append(i32),

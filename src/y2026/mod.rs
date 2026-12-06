@@ -3,6 +3,7 @@ pub mod d02;
 pub mod d03;
 pub mod d04;
 pub mod d05;
+pub mod d06;
 
 #[cfg(test)]
 mod tests {
@@ -36,4 +37,7 @@ mod tests {
 
     test_task! { y2026, d05, example, (4268, 35332647) }
     test_task! { y2026, d05, full, (17925, 41404222) }
+
+    test_task! { y2026, d06, example, (6, "12,22".to_string()) }
+    test_task! { y2026, d06, full, (625, "43,37".to_string()) }
 }
