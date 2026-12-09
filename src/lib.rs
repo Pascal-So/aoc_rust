@@ -1,6 +1,7 @@
 #![warn(clippy::all)]
 
 pub mod bivariate_polynomial;
+pub mod coords;
 pub mod diophantine;
 pub mod io;
 pub mod octtree;

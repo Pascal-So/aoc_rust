@@ -2,7 +2,9 @@ use std::collections::{HashMap, HashSet, VecDeque};
 
 use anyhow::{Context as _, Result};
 
-pub fn solve(input: &str) -> Result<(i32, String)> {
+use crate::coords::Coords;
+
+pub fn solve(input: &str) -> Result<(i32, Coords)> {
     let mut graph = HashMap::<i32, HashSet<i32>>::new();
     for line in input.lines() {
         let Some((node, connections)) = line.trim().split_once('-') else {
@@ -59,15 +61,17 @@ pub fn solve(input: &str) -> Result<(i32, String)> {
 
         let d1 = distances_first_corner[node];
         let d2 = distances_second_corner[node];
-        let local_x = (d1 + d2 - side_length + 1) / 2;
-        let local_y = (d1 - d2 + side_length - 1) / 2;
+        let local = Coords {
+            x: (d1 + d2 - side_length + 1) / 2,
+            y: (d1 - d2 + side_length - 1) / 2,
+        };
 
-        if local_x == local_y && local_x == side_length / 2 {
+        if local.x == local.y && local.x == side_length / 2 {
             a = Some(*node);
         }
 
         if is_special {
-            local_coords.insert(*node, (local_x, local_y));
+            local_coords.insert(*node, local);
         }
     }
 
@@ -75,24 +79,21 @@ pub fn solve(input: &str) -> Result<(i32, String)> {
 
     let mut global_coords = HashMap::new();
     if is_sample {
-        global_coords.insert(1, (11, 20));
-        global_coords.insert(2, (10, 22));
-        global_coords.insert(3, (12, 20));
+        global_coords.insert(1, Coords { x: 11, y: 20 });
+        global_coords.insert(2, Coords { x: 10, y: 22 });
+        global_coords.insert(3, Coords { x: 12, y: 20 });
     } else {
-        global_coords.insert(1, (47, 30));
-        global_coords.insert(2, (29, 59));
-        global_coords.insert(3, (56, 35));
+        global_coords.insert(1, Coords { x: 47, y: 30 });
+        global_coords.insert(2, Coords { x: 29, y: 59 });
+        global_coords.insert(3, Coords { x: 56, y: 35 });
     }
 
     let l1 = local_coords[&1];
     let g1 = global_coords[&1];
 
-    let r2 = (local_coords[&2].0 - l1.0, local_coords[&2].1 - l1.1);
-    let r3 = (local_coords[&3].0 - l1.0, local_coords[&3].1 - l1.1);
-    let r_search = (
-        local_coords[&search_node].0 - l1.0,
-        local_coords[&search_node].1 - l1.1,
-    );
+    let r2 = local_coords[&2] - l1;
+    let r3 = local_coords[&3] - l1;
+    let r_search = local_coords[&search_node] - l1;
 
     let mut b = None;
 
@@ -101,9 +102,9 @@ pub fn solve(input: &str) -> Result<(i32, String)> {
         let mut r3 = r3;
         let mut r_search = r_search;
         if flip {
-            r2 = (r2.1, r2.0);
-            r3 = (r3.1, r3.0);
-            r_search = (r_search.1, r_search.0);
+            r2 = r2.mirror();
+            r3 = r3.mirror();
+            r_search = r_search.mirror();
         }
 
         for rot in 0..4 {
@@ -111,11 +112,11 @@ pub fn solve(input: &str) -> Result<(i32, String)> {
             let r3 = rotate(r3, rot);
             let r_search = rotate(r_search, rot);
 
-            let match_2 = (r2.0 + g1.0, r2.1 + g1.1) == global_coords[&2];
-            let match_3 = (r3.0 + g1.0, r3.1 + g1.1) == global_coords[&3];
+            let match_2 = r2 + g1 == global_coords[&2];
+            let match_3 = r3 + g1 == global_coords[&3];
 
             if match_2 && match_3 {
-                b = Some(format!("{},{}", r_search.0 + g1.0, r_search.1 + g1.1));
+                b = Some(r_search + g1);
                 break;
             }
         }
@@ -124,14 +125,11 @@ pub fn solve(input: &str) -> Result<(i32, String)> {
     Ok((a.context("no centre")?, b.context("no rotation match")?))
 }
 
-fn rotate(offset: (i32, i32), amount: i32) -> (i32, i32) {
-    match amount {
-        0 => offset,
-        1 => (-offset.1, offset.0),
-        2 => (-offset.0, -offset.1),
-        3 => (offset.1, -offset.0),
-        _ => panic!("invalid rotation"),
+fn rotate(mut vec: Coords, amount: i32) -> Coords {
+    for _ in 0..amount {
+        vec = vec.rotate();
     }
+    vec
 }
 
 fn bfs_distances(graph: &HashMap<i32, HashSet<i32>>, start: i32) -> HashMap<i32, i32> {
