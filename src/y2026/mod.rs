@@ -4,10 +4,11 @@ pub mod d03;
 pub mod d04;
 pub mod d05;
 pub mod d06;
+pub mod d07;
 
 #[cfg(test)]
 mod tests {
-    use crate::test_task;
+    use crate::{coords::Coords, test_task};
 
     test_task! { y2026, d01, example, (186276, 193050) }
     test_task! { y2026, d01, full, (71020800, 31507434) }
@@ -38,6 +39,9 @@ mod tests {
     test_task! { y2026, d05, example, (4268, 35332647) }
     test_task! { y2026, d05, full, (17925, 41404222) }
 
-    test_task! { y2026, d06, example, (6, "12,22".to_string()) }
-    test_task! { y2026, d06, full, (625, "43,37".to_string()) }
+    test_task! { y2026, d06, example, (6, Coords { x:12, y:22 }) }
+    test_task! { y2026, d06, full, (625, Coords{ x: 43, y: 37 }) }
+
+    test_task! { y2026, d07, example, (Coords { x: 10185, y: 13797 }, None) }
+    // test_task! { y2026, d07, full, (Coords { x: 16570, y: 19483 }, Some(Coords { x: 19764, y: 17662 })) }
 }

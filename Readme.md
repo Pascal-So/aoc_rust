@@ -24,6 +24,17 @@ they work for all possible inputs, but they do work for mine.
   Sigh, I guess I should really move some stuff into an integer coords module,
   I keep re-implementing coordinate addition/rotation/etc. every year..
 
+- [**Day 07**](https://adventofcode.com/2026/day/7)
+
+  Cool, I've never seen a hypergraph in the wild!
+
+  For now I've just done a slow solution. After the traversal with filling in as
+  much as we can when only considering one hyperedge at a time, I'm listing the
+  remaining nodes connected to X as unknowns in a linear system of equations.
+  The right hand side is a matrix with two columns for x and y, and I'm rounding
+  the results to integers. This works, but is 30 seconds in debug builds with
+  nalgebra's SVD.
+
 ## [2025](https://adventofcode.com/2025)
 
 - [**Day 08**](https://adventofcode.com/2025/day/8)
