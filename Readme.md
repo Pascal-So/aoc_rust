@@ -33,7 +33,16 @@ they work for all possible inputs, but they do work for mine.
   remaining nodes connected to X as unknowns in a linear system of equations.
   The right hand side is a matrix with two columns for x and y, and I'm rounding
   the results to integers. This works, but is 30 seconds in debug builds with
-  nalgebra's SVD.
+  nalgebra's SVD and 0.3s in release.
+
+- [**Day 08**](https://adventofcode.com/2026/day/8)
+
+  This was exactly the twist that I expected, but initially I actually trolled
+  myself into thinking that the runtime of just iterating back through every
+  level would be O(sqrt(start)). Glad I double checked :D
+
+  Didn't bother to figure out the exact runtime but I think it might be
+  something like O(length * log(log(start))).
 
 ## [2025](https://adventofcode.com/2025)
 

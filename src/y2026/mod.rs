@@ -5,6 +5,7 @@ pub mod d04;
 pub mod d05;
 pub mod d06;
 pub mod d07;
+pub mod d08;
 
 #[cfg(test)]
 mod tests {
@@ -44,4 +45,7 @@ mod tests {
 
     test_task! { y2026, d07, example, (Coords { x: 10185, y: 13797 }, None) }
     // test_task! { y2026, d07, full, (Coords { x: 16570, y: 19483 }, Some(Coords { x: 19764, y: 17662 })) }
+
+    test_task! { y2026, d08, example, ("dceacbed".to_string(), "edebcaac".to_string()) }
+    test_task! { y2026, d08, full, ("shjgrcqwhjqcshqc".to_string(), "csjhwqgrccjgrcsh".to_string()) }
 }
