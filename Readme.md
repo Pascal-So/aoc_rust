@@ -44,6 +44,32 @@ they work for all possible inputs, but they do work for mine.
   Didn't bother to figure out the exact runtime but I think it might be
   something like O(length * log(log(start))).
 
+- [**Day 09**](https://adventofcode.com/2026/day/9)
+
+  Oh wow that's a lot of code.. there must be some other method that I'm missing.
+
+  After filling in part one, I detect contiguous patches of unknown tiles, and
+  build up a union find structure of the paths that we already have. I then run
+  backtracking to fill in everything, going one patch at a time.
+
+  When one patch is completed, I select the next patch by prioritizing patches
+  that already have four outgoing paths where two of them are connected, which
+  means that we only have three distinct paths connected to the patch and there
+  is thus only one valid solution. We therefore know that we'll never have to
+  backtrack over this, as long as all the earlier patches also only had three
+  paths connected.
+
+  Note that there are no patches with only two outgoing paths, since those would
+  have been solved in part one.
+
+  After looking up what other people did it turns out that just propagating the
+  loop avoidance constraint allows you to fill everything in without any
+  backtracking. That would definitely fix my runtime :D
+
+  I wonder if you can somehow prove that this is true for every input, or if
+  this is just a classic Wastl troll again where we have a hidden simplifying
+  constraint on the input.
+
 ## [2025](https://adventofcode.com/2025)
 
 - [**Day 08**](https://adventofcode.com/2025/day/8)

@@ -4,18 +4,23 @@
 pub struct UnionFind<T> {
     // Misusing [std::result::Result] as a general purpose Either type.
     data: Vec<Result<T, SetIndex>>,
+    nr_sets: usize,
 }
 
 impl<T> UnionFind<T> {
     /// Constructs a new, empty [UnionFind<T>].
     pub fn new() -> UnionFind<T> {
-        UnionFind { data: Vec::new() }
+        UnionFind {
+            data: Vec::new(),
+            nr_sets: 0,
+        }
     }
 
     /// Constructs a new, empty [UnionFind<T>] with the specified capacity.
     pub fn with_capacity(size: usize) -> UnionFind<T> {
         UnionFind {
             data: Vec::with_capacity(size),
+            nr_sets: 0,
         }
     }
 
@@ -23,18 +28,28 @@ impl<T> UnionFind<T> {
     pub fn new_set(&mut self, data: T) -> SetIndex {
         let set = SetIndex(self.data.len());
         self.data.push(Ok(data));
+        self.nr_sets += 1;
         set
     }
 
     /// Merge two sets, using the provided function to combine the
     /// data for the two sets.
-    pub fn merge_with(&mut self, a: SetIndex, b: SetIndex, merger: impl FnOnce(T, T) -> T) {
+    ///
+    /// Retruns true if a merge happened, false if they were already merged.
+    pub fn merge_with(
+        &mut self,
+        a: SetIndex,
+        b: SetIndex,
+        merger: impl FnOnce(T, T) -> T,
+    ) -> (SetIndex, bool) {
         let root_a = self.lookup_root_optimize(a);
         let root_b = self.lookup_root_optimize(b);
 
         if root_a == root_b {
-            return;
+            return (root_a, false);
         }
+
+        self.nr_sets -= 1;
 
         // We use temporary values so that we can swap the associated data out
         // of the data vec without copying. Both of these entires are overwritten
@@ -47,6 +62,8 @@ impl<T> UnionFind<T> {
 
         self.data[root_a.0] = Err(root_b);
         self.data[root_b.0] = Ok(data);
+
+        (root_b, true)
     }
 
     fn lookup_root(&self, mut set: SetIndex) -> SetIndex {
@@ -91,6 +108,15 @@ impl<T> UnionFind<T> {
     pub fn get_mut(&mut self, set: SetIndex) -> &mut T {
         let idx = self.lookup_root_optimize(set).0;
         self.data[idx].as_mut().unwrap()
+    }
+
+    /// Get the number of distinct sets currently in the data structure.
+    pub fn len(&self) -> usize {
+        self.nr_sets
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.nr_sets == 0
     }
 }
 

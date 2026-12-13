@@ -1,3 +1,5 @@
+#![allow(clippy::too_many_arguments)]
+
 pub mod d01;
 pub mod d02;
 pub mod d03;
@@ -6,6 +8,7 @@ pub mod d05;
 pub mod d06;
 pub mod d07;
 pub mod d08;
+pub mod d09;
 
 #[cfg(test)]
 mod tests {
@@ -48,4 +51,9 @@ mod tests {
 
     test_task! { y2026, d08, example, ("dceacbed".to_string(), "edebcaac".to_string()) }
     test_task! { y2026, d08, full, ("shjgrcqwhjqcshqc".to_string(), "csjhwqgrccjgrcsh".to_string()) }
+
+    test_task! { y2026, d09, example_1, (290521, 662985) }
+    test_task! { y2026, d09, example_2, (50104, 50104) }
+    test_task! { y2026, d09, example_3, (1853455, 2663193) }
+    // test_task! { y2026, d09, full, (7972978718, 8699919838) }
 }

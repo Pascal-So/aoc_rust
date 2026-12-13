@@ -1,10 +1,12 @@
 use std::{
     fmt::Display,
-    ops::{Add, Div, Mul, Sub},
+    ops::{Add, AddAssign, Div, Mul, Sub},
     str::FromStr,
 };
 
 use anyhow::Context as _;
+
+use crate::direction::Direction;
 
 #[derive(PartialEq, Eq, Hash, Clone, Copy, Debug)]
 pub struct Coords {
@@ -40,6 +42,20 @@ impl Add<&Coords> for Coords {
             x: self.x + rhs.x,
             y: self.y + rhs.y,
         }
+    }
+}
+
+impl Add<Direction> for Coords {
+    type Output = Self;
+
+    fn add(self, rhs: Direction) -> Self::Output {
+        self.moved(rhs)
+    }
+}
+
+impl AddAssign<Direction> for Coords {
+    fn add_assign(&mut self, rhs: Direction) {
+        *self = *self + rhs;
     }
 }
 
@@ -107,6 +123,10 @@ impl FromStr for Coords {
 }
 
 impl Coords {
+    pub fn new(x: i32, y: i32) -> Self {
+        Self { x, y }
+    }
+
     pub fn zero() -> Self {
         Self { x: 0, y: 0 }
     }
@@ -122,6 +142,21 @@ impl Coords {
         Self {
             x: -self.x,
             y: self.y,
+        }
+    }
+
+    pub fn moved(self, direction: Direction) -> Self {
+        self + Self::from(direction)
+    }
+}
+
+impl From<Direction> for Coords {
+    fn from(dir: Direction) -> Self {
+        match dir {
+            Direction::Right => Coords::new(1, 0),
+            Direction::Up => Coords::new(0, -1),
+            Direction::Left => Coords::new(-1, 0),
+            Direction::Down => Coords::new(0, 1),
         }
     }
 }

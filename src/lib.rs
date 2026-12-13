@@ -3,6 +3,7 @@
 pub mod bivariate_polynomial;
 pub mod coords;
 pub mod diophantine;
+pub mod direction;
 pub mod io;
 pub mod octtree;
 pub mod parse;
