@@ -70,6 +70,12 @@ they work for all possible inputs, but they do work for mine.
   this is just a classic Wastl troll again where we have a hidden simplifying
   constraint on the input.
 
+- [**Day 10**](https://adventofcode.com/2026/day/10)
+
+  This is just A* again, see 2021.23. In a first step we fill in a map of bfs
+  distances to the shelter. From this map we can then read off the solution to
+  part 1 and we can also use it to compute the A* heuristic for part 2.
+
 ## [2025](https://adventofcode.com/2025)
 
 - [**Day 08**](https://adventofcode.com/2025/day/8)
