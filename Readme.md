@@ -76,6 +76,16 @@ they work for all possible inputs, but they do work for mine.
   distances to the shelter. From this map we can then read off the solution to
   part 1 and we can also use it to compute the A* heuristic for part 2.
 
+- [**Day 11**](https://adventofcode.com/2026/day/11)
+
+  At this point I'm convinced that if you're not actively exploiting test data
+  patterns then you're doing it wrong. This also changes how I view this year's
+  day 9, I'd no longer say Eric is trolling.
+
+  Instead I now look at it as a completely different culture and mindset
+  compared to other coding competitions. There's a certain psychology aspect to
+  it. Only took me 10 years to come to this conclusion :D
+
 ## [2025](https://adventofcode.com/2025)
 
 - [**Day 08**](https://adventofcode.com/2025/day/8)
