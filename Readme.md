@@ -86,6 +86,26 @@ they work for all possible inputs, but they do work for mine.
   compared to other coding competitions. There's a certain psychology aspect to
   it. Only took me 10 years to come to this conclusion :D
 
+- [**Day 12**](https://adventofcode.com/2026/day/12)
+
+  Runtime's kinda bad on my solution here, 30 seconds in release.. (on a laptop)
+
+  I'm first computing the 4-node graphs for every mundane room, and then in
+  every recursive step:
+
+  * Assemble the graphs from the previous level into a larger graph.
+  * Set distances to 1 for adjacent nodes of adjacent rooms.
+  * Mark interior nodes that don't have an opening into an adjacent room as ignored.
+  * Floyd Warshall.
+  * Reduce the graph to just the exterior nodes.
+  * Store the reduced graphs as the input for the next recursive layer up.
+
+  The reductions heavily prune the number of nodes since most entrances quickly
+  close off. The fact that I'm still at 30 seconds makes me assume that the
+  gimmick this time around would have been something like "only the middle room
+  remains relevant" or something like that, i.e., kinda repeating the mundane
+  pattern on the recursive layer. Can't be bothered to check though.
+
 ## [2025](https://adventofcode.com/2025)
 
 - [**Day 08**](https://adventofcode.com/2025/day/8)

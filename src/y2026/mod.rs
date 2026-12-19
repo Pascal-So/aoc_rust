@@ -11,6 +11,7 @@ pub mod d08;
 pub mod d09;
 pub mod d10;
 pub mod d11;
+pub mod d12;
 
 #[cfg(test)]
 mod tests {
@@ -64,4 +65,7 @@ mod tests {
 
     test_task! { y2026, d11, example, (3545, 40) }
     test_task! { y2026, d11, full, (35083925, 133742684096692) }
+
+    test_task! { y2026, d12, example, (19472200, 0) }
+    // test_task! { y2026, d12, full, (992837375367356, 0) }
 }

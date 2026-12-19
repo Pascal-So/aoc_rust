@@ -1,6 +1,6 @@
 use std::{
     fmt::Display,
-    ops::{Add, AddAssign, Div, Mul, Sub},
+    ops::{Add, AddAssign, Div, Mul, Neg, Sub},
     str::FromStr,
 };
 
@@ -9,12 +9,12 @@ use anyhow::Context as _;
 use crate::direction::Direction;
 
 #[derive(PartialEq, Eq, Hash, Clone, Copy, Debug)]
-pub struct Coords {
-    pub x: i32,
-    pub y: i32,
+pub struct Coords<T = i32> {
+    pub x: T,
+    pub y: T,
 }
 
-impl Add for Coords {
+impl<T: Number> Add for Coords<T> {
     type Output = Self;
 
     fn add(self, rhs: Self) -> Self::Output {
@@ -24,8 +24,8 @@ impl Add for Coords {
         }
     }
 }
-impl Add for &Coords {
-    type Output = Coords;
+impl<T: Number> Add for &Coords<T> {
+    type Output = Coords<T>;
 
     fn add(self, rhs: Self) -> Self::Output {
         Coords {
@@ -34,10 +34,10 @@ impl Add for &Coords {
         }
     }
 }
-impl Add<&Coords> for Coords {
+impl<T: Number> Add<&Coords<T>> for Coords<T> {
     type Output = Self;
 
-    fn add(self, rhs: &Coords) -> Self::Output {
+    fn add(self, rhs: &Coords<T>) -> Self::Output {
         Self {
             x: self.x + rhs.x,
             y: self.y + rhs.y,
@@ -45,7 +45,7 @@ impl Add<&Coords> for Coords {
     }
 }
 
-impl Add<Direction> for Coords {
+impl<T: Number> Add<Direction> for Coords<T> {
     type Output = Self;
 
     fn add(self, rhs: Direction) -> Self::Output {
@@ -53,13 +53,13 @@ impl Add<Direction> for Coords {
     }
 }
 
-impl AddAssign<Direction> for Coords {
+impl<T: Number> AddAssign<Direction> for Coords<T> {
     fn add_assign(&mut self, rhs: Direction) {
         *self = *self + rhs;
     }
 }
 
-impl Sub for Coords {
+impl<T: Number> Sub for Coords<T> {
     type Output = Self;
 
     fn sub(self, rhs: Self) -> Self::Output {
@@ -70,10 +70,10 @@ impl Sub for Coords {
     }
 }
 
-impl Sub<&Coords> for Coords {
+impl<T: Number> Sub<&Coords<T>> for Coords<T> {
     type Output = Self;
 
-    fn sub(self, rhs: &Coords) -> Self::Output {
+    fn sub(self, rhs: &Coords<T>) -> Self::Output {
         Self {
             x: self.x - rhs.x,
             y: self.y - rhs.y,
@@ -81,10 +81,10 @@ impl Sub<&Coords> for Coords {
     }
 }
 
-impl Mul<i32> for Coords {
+impl<T: Number> Mul<T> for Coords<T> {
     type Output = Self;
 
-    fn mul(self, rhs: i32) -> Self::Output {
+    fn mul(self, rhs: T) -> Self::Output {
         Self {
             x: self.x * rhs,
             y: self.y * rhs,
@@ -92,10 +92,10 @@ impl Mul<i32> for Coords {
     }
 }
 
-impl Div<i32> for Coords {
+impl<T: Number> Div<T> for Coords<T> {
     type Output = Self;
 
-    fn div(self, rhs: i32) -> Self::Output {
+    fn div(self, rhs: T) -> Self::Output {
         Self {
             x: self.x / rhs,
             y: self.y / rhs,
@@ -103,7 +103,7 @@ impl Div<i32> for Coords {
     }
 }
 
-impl Display for Coords {
+impl<T: Display> Display for Coords<T> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{},{}", self.x, self.y)
     }
@@ -122,13 +122,18 @@ impl FromStr for Coords {
     }
 }
 
-impl Coords {
-    pub fn new(x: i32, y: i32) -> Self {
+impl<T> Coords<T> {
+    pub fn new(x: T, y: T) -> Self {
         Self { x, y }
     }
+}
 
+impl<T: Number> Coords<T> {
     pub fn zero() -> Self {
-        Self { x: 0, y: 0 }
+        Self {
+            x: T::zero(),
+            y: T::zero(),
+        }
     }
 
     pub fn rotate(self) -> Self {
@@ -144,19 +149,76 @@ impl Coords {
             y: self.y,
         }
     }
+}
 
+impl<T: Number> Coords<T> {
     pub fn moved(self, direction: Direction) -> Self {
         self + Self::from(direction)
     }
+
+    pub fn manhattan(self) -> T {
+        self.x.abs() + self.y.abs()
+    }
 }
 
-impl From<Direction> for Coords {
+impl<T: Number> From<Direction> for Coords<T> {
     fn from(dir: Direction) -> Self {
         match dir {
-            Direction::Right => Coords::new(1, 0),
-            Direction::Up => Coords::new(0, -1),
-            Direction::Left => Coords::new(-1, 0),
-            Direction::Down => Coords::new(0, 1),
+            Direction::Right => Coords::new(T::one(), T::zero()),
+            Direction::Up => Coords::new(T::zero(), -T::one()),
+            Direction::Left => Coords::new(-T::one(), T::zero()),
+            Direction::Down => Coords::new(T::zero(), T::one()),
         }
+    }
+}
+
+pub trait Number:
+    Neg<Output = Self>
+    + Add<Output = Self>
+    + Sub<Output = Self>
+    + Mul<Output = Self>
+    + Div<Output = Self>
+    + Copy
+    + Sized
+{
+    fn zero() -> Self;
+    fn one() -> Self;
+    fn abs(self) -> Self;
+    fn usize(self) -> usize;
+}
+
+impl Number for i32 {
+    fn zero() -> Self {
+        0
+    }
+
+    fn one() -> Self {
+        1
+    }
+
+    fn abs(self) -> Self {
+        self.abs()
+    }
+
+    fn usize(self) -> usize {
+        self as usize
+    }
+}
+
+impl Number for i64 {
+    fn zero() -> Self {
+        0
+    }
+
+    fn one() -> Self {
+        1
+    }
+
+    fn abs(self) -> Self {
+        self.abs()
+    }
+
+    fn usize(self) -> usize {
+        self as usize
     }
 }
